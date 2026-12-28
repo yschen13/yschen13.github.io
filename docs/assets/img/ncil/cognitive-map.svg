@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1784 736" width="1784" height="736" role="img" aria-labelledby="title desc">
+<title id="title">From pairwise transition experience to a structured cognitive map</title>
+<desc id="desc">Four branches of a mind map are organized on a coordinate grid. Input learning, personal, styles and output creating retain their links to the central concept.</desc>
+<defs>
+  <pattern id="grid" width="64" height="54" patternUnits="userSpaceOnUse" x="1051" y="238"><path d="M0 54V0H64" fill="none" stroke="#cacaca" stroke-width="2.8"/></pattern>
+  <g id="input" stroke="#073a94"><ellipse rx="94" ry="47"/><text y="-6">INPUT<tspan x="0" dy="29">LEARNING</tspan></text></g>
+  <g id="personal" stroke="#f37705"><ellipse rx="96" ry="43"/><text y="10">PERSONAL</text></g>
+  <g id="mind" stroke="#111"><ellipse rx="103" ry="49" fill="#fffde0"/><text y="9">MIND MAPS</text></g>
+  <g id="styles" stroke="#ef192d"><ellipse rx="108" ry="53"/><text y="-8">STYLES<tspan x="0" dy="30">· TOOLS · APPS</tspan></text></g>
+  <g id="output" stroke="#078732"><ellipse rx="100" ry="51"/><text y="-7">OUTPUT<tspan x="0" dy="30">CREATING</tspan></text></g>
+  <style>
+  .nodes {fill:white;stroke-width:5;font:italic bold 26px 'Chalkboard SE','Comic Sans MS',sans-serif;text-anchor:middle}
+  .nodes text {fill:currentColor;stroke:none}
+  #input{color:#073a94} #personal{color:#f37705} #mind{color:#111} #styles{color:#ef192d;font-size:24px} #output{color:#078732}
+  .notes{font:italic bold 18px 'Chalkboard SE','Comic Sans MS',sans-serif;text-anchor:middle}
+  </style>
+</defs>
+<rect width="1784" height="736" fill="white"/>
+<g font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="32" text-anchor="middle" text-decoration="underline">
+<text x="378" y="60">Pairwise transition experience</text><text x="1383" y="60">Structured cognitive map</text>
+</g>
+<rect x="35" y="141" width="757" height="563" fill="#fefefe" stroke="#f3f3f3" stroke-width="3"/>
+<path fill="#545454" d="M841 402h75v-34l64 56-64 57v-35h-75z"/>
+<rect x="1051" y="238" width="637" height="431" fill="url(#grid)" stroke="#ccc"/>
+<g stroke="#111" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1052 683V219l-10 18m10-18 9 18M1030 669h686l-15-9m15 9-15 9"/>
+</g>
+<g font-family="Georgia,serif" font-size="43" font-style="italic"><text x="1005" y="239">y</text><text x="1730" y="683">x</text></g>
+<g fill="none" stroke-width="9">
+<path stroke="#073a94" d="M236 345L354 428M1211 328L1389 457"/>
+<path stroke="#f37705" d="M592 332L469 427M1593 333L1389 457"/>
+<path stroke="#ef192d" d="M188 598L321 513M1199 583L1389 457"/>
+<path stroke="#078732" d="M579 599L470 514M1591 586L1389 457"/>
+</g>
+<g class="nodes">
+<use href="#mind" transform="translate(405 473) rotate(-6) scale(.96 .9)"/>
+<use href="#input" transform="translate(236 344) rotate(-11)"/>
+<use href="#personal" transform="translate(592 332) rotate(-10) scale(.89 .85)"/>
+<use href="#styles" transform="translate(188 596) rotate(-13) scale(.98 .88)"/>
+<use href="#output" transform="translate(580 598) rotate(-9) scale(.94 .83)"/>
+<use href="#mind" transform="translate(1389 457) rotate(-4)"/>
+<use href="#input" transform="translate(1211 328) rotate(-6)"/>
+<use href="#personal" transform="translate(1593 333) rotate(-4)"/>
+<use href="#styles" transform="translate(1198 583) rotate(-5)"/>
+<use href="#output" transform="translate(1591 586) rotate(-5)"/>
+</g>
+<g fill="none" stroke="#434343" stroke-width="3">
+<path d="M122 332l13-17M184 303l-6-13M280 298l12-17M328 327l16-6M515 300l-33-33M568 281l-5-24M625 276l24-33M684 301l10-3M114 555l-10-17M146 541l10-20M209 548l-5-23M213 641l15 16M482 579l-22-9M571 538v-19M614 544l14-24M664 558l17-13M528 634l-28 11M562 645l-2 10M616 641l14 11M668 613l13 6"/>
+</g>
+<g class="notes">
+<text transform="translate(87 330) rotate(-15)">Book<tspan x="0" dy="20">Notes</tspan></text>
+<text transform="translate(168 248) rotate(-13)">Course<tspan x="0" dy="20">Notes +</tspan><tspan x="0" dy="20">Takeaways</tspan></text>
+<text transform="translate(304 245) rotate(-5)">School<tspan x="0" dy="22">Classes</tspan></text>
+<text transform="translate(379 304) rotate(-8)">Church<tspan x="0" dy="21">Classes</tspan></text>
+<text transform="translate(447 241) rotate(-15)">Career</text>
+<text transform="translate(562 211) rotate(-13)">Areas of<tspan x="0" dy="20">our</tspan><tspan x="0" dy="20">Life</tspan></text>
+<text transform="translate(681 213) rotate(-9)">Vision<tspan x="0" dy="22">Values</tspan></text>
+<text transform="translate(734 295) rotate(-9)">Goals</text>
+<text transform="translate(93 514) rotate(-13)">Mind Map<tspan x="0" dy="20">Apps</tspan></text>
+<text transform="translate(188 510) rotate(-9)">Analog</text>
+<text transform="translate(288 660) rotate(-5)">Digital, but<tspan x="0" dy="21">Handwritten</tspan></text>
+<text transform="translate(419 568) rotate(-9)">Seminar<tspan x="0" dy="19">or</tspan><tspan x="0" dy="19">Speech</tspan><tspan x="0" dy="19">Writing</tspan></text>
+<text x="570" y="491">Blog<tspan x="570" dy="20">Post</tspan></text>
+<text x="627" y="512">Vlog</text>
+<text x="687" y="472">Email<tspan x="687" dy="21">Newsletter</tspan></text>
+<text x="731" y="532">Podcast<tspan x="731" dy="21">Episode/Season</tspan></text>
+<text x="478" y="663">Books</text>
+<text x="557" y="668">Non-<tspan x="557" dy="19">Fiction</tspan></text>
+<text x="638" y="664">Brand-new<tspan x="638" dy="20">Product</tspan></text>
+<text x="731" y="659">Enter New<tspan x="731" dy="20">Business</tspan></text>
+</g></svg>
