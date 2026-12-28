@@ -28,6 +28,8 @@ While many statistical methods can reveal correlational structures, evaluating t
 ---
 
 ### Selected Publications
+* Yang, J., Liu, Y., Yang, T. & **Chen, Y.** (2027) Geometry of Cognitive Maps in Minimal Representations. _ICLR 2027_ (accepted).
+
 * Cheng, Y.<sup>#</sup>, **Chen, Y.**<sup>#</sup>, ... & Wu, Z. (2026) Asymmetric prefrontal representations for leader–follower dynamics. _Nature_, 1-12. (#, co-first) [[paper](https://www.nature.com/articles/s41586-026-10900-1)]
 
 * **Chen, Y.**, Zhang, H., Cameron, M. & Sejnowski, T.J. (2024) Predictive sequence learning in the hippocampal formation. Neuron 112, 1-14. [[paper](https://www.cell.com/neuron/fulltext/S0896-6273(24)00371-4)]
@@ -35,8 +37,6 @@ While many statistical methods can reveal correlational structures, evaluating t
 * **Chen, Y.**, Rosen, B. Q. & Sejnowski, T. J. (2022) Dynamical differential covariance recovers directional network structure in multiscale neural systems. _Proceedings of the National Academy of Sciences (2022)._ [[paper](https://www.pnas.org/doi/abs/10.1073/pnas.2117234119)][[code](https://github.com/yschen13/DDC)] [[5-min video](https://www.youtube.com/watch?v=okGOtK3Y7IM)]
 
 ### Preprints
-* Yang, J., Liu, Y., Yang, T. & **Chen, Y.** (2026) Geometry of cognitive maps in minimal representations. _in prep_
-
 * Zhang, Z., Yang, Y., Cheng, Y., Wu, Z. & **Chen, Y.** (2026) MA-UITD: Offline multi-agent reward inference for characterizing continuous social behavior. _arXiv:2610.29237_ [[paper](https://arxiv.org/abs/2610.29237)] [[code](https://github.com/ZaynZh/MA-UITD)]
 
 * **Chen, Y.**, Radulescu, A. & Wu, Z. (2024) Unveiling the latent dynamics in social cognition with multi-agent inverse reinforcement learning. _bioRxiv_ [[paper](https://www.biorxiv.org/content/10.1101/2024.10.09.617461v1.full.pdf+html)]

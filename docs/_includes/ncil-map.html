@@ -1,0 +1,86 @@
+<figure class="cognitive-map">
+  <div class="map-pair">
+    <div>
+      <div class="map-title">Pairwise transitions</div>
+      <svg viewBox="0 0 320 218" role="img" aria-label="Six nodes move freely while the observed links remain unchanged.">
+        <g class="observed">
+          <path d="M55 57L156 82L266 44M55 57L73 159L186 170M156 82L186 170M266 44L262 151"/>
+        </g>
+        <g class="map-nodes">
+          <g transform="translate(55 57)"><circle r="16"/><text y="5">A</text></g>
+          <g transform="translate(156 82)"><circle r="16"/><text y="5">B</text></g>
+          <g transform="translate(266 44)"><circle r="16"/><text y="5">C</text></g>
+          <g transform="translate(73 159)"><circle r="16"/><text y="5">D</text></g>
+          <g transform="translate(186 170)"><circle r="16"/><text y="5">E</text></g>
+          <g transform="translate(262 151)"><circle r="16"/><text y="5">F</text></g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="map-title">Structured cognitive map</div>
+      <svg viewBox="0 0 320 218" role="img" aria-label="The same nodes have fixed coordinates. F lies one step east of E, even though the graph contains no direct link between them.">
+        <path fill="none" stroke="#dde3dc" d="M72 17V193M116 17V193M160 17V193M204 17V193M248 17V193M28 17H292M28 61H292M28 105H292M28 149H292"/>
+        <path fill="none" stroke="#7a9089" stroke-width="1.3" d="M28 193V9m-4 7 4-7 4 7M28 193H300m-7-4 7 4-7 4"/>
+        <g font-family="Georgia,serif" font-style="italic" font-size="15" fill="#45655c"><text x="10" y="20">y</text><text x="298" y="211">x</text></g>
+        <path class="observed" d="M72 61H248V149M72 61V149H160V61"/>
+        <g class="map-nodes">
+          {% assign labels = 'A,B,C,D,E,F' | split: ',' %}
+          {% for label in labels %}
+          <g transform="translate({{ forloop.index0 | modulo: 3 | times: 88 | plus: 72 }} {{ forloop.index0 | divided_by: 3 | times: 88 | plus: 61 }})"><circle r="16"/><text y="5">{{ label }}</text></g>
+          {% endfor %}
+        </g>
+      </svg>
+    </div>
+  </div>
+  <figcaption>The lines show which places you’ve traveled between. The grid adds direction and distance, so you can tell that F is one step east of E even though you’ve never taken that route.</figcaption>
+  <div class="map-controls" hidden>
+    <button type="button" class="motion">Pause motion</button>
+    <button type="button" class="expand" aria-expanded="false">Enlarge</button>
+  </div>
+</figure>
+<script>
+(() => {
+  const figure = document.currentScript.previousElementSibling;
+  const controls = figure.querySelector('.map-controls');
+  const motion = controls.querySelector('.motion');
+  const expand = controls.querySelector('.expand');
+  const graph = figure.querySelector('svg');
+  const nodes = [...graph.querySelectorAll('.map-nodes > g')];
+  const links = graph.querySelector('path');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reduce.matches, visible = true, frame, previous, elapsed = 0;
+  function draw(now) {
+    if (previous != null) elapsed += Math.min(now - previous, 60) / 1000;
+    previous = now;
+    const points = nodes.map((node, i) => {
+      const x = 61 + (i % 3) * 99 + 29 * Math.sin(elapsed * (0.87 + i * 0.08) + i * 2.1);
+      const y = 60 + Math.floor(i / 3) * 98 + 27 * Math.cos(elapsed * (1.18 - i * 0.07) + i * 3.7);
+      const point = x.toFixed(2) + ' ' + y.toFixed(2);
+      node.setAttribute('transform', 'translate(' + point + ')');
+      return point;
+    });
+    const [a,b,c,d,e,f] = points;
+    links.setAttribute('d', 'M'+a+'L'+b+'L'+c+'L'+f+'M'+a+'L'+d+'L'+e+'L'+b);
+    frame = requestAnimationFrame(draw);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    previous = null;
+    motion.textContent = playing ? 'Pause motion' : 'Play motion';
+    if (playing && visible) frame = requestAnimationFrame(draw);
+  }
+  controls.hidden = false;
+  motion.onclick = () => { playing = !playing; sync(); };
+  reduce.addEventListener('change', () => { playing = !reduce.matches; sync(); });
+  function zoom(active) {
+    figure.classList.toggle('enlarged', active);
+    expand.textContent = active ? 'Close' : 'Enlarge';
+    expand.setAttribute('aria-expanded', String(active));
+  }
+  expand.onclick = () => zoom(!figure.classList.contains('enlarged'));
+  figure.querySelector('.map-pair').onclick = expand.onclick;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zoom(false); });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(figure);
+  sync();
+})();
+</script>

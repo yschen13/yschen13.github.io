@@ -1,0 +1,150 @@
+* { box-sizing: border-box }
+html { scroll-padding-top: 2rem }
+/* Allow the final headings to scroll into view independently on tall screens. */
+main:has(#news:target) section:last-child { min-height: calc(100svh - 19rem) }
+main:has(#join-us:target) section:last-child { min-height: calc(100svh - 5rem) }
+body {
+  margin: 0;
+  background: #fcfbf7;
+  color: #263436;
+  font: 17px/1.65 "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { width: min(90%, 980px); margin: auto }
+a { color: #14645b; text-underline-offset: 3px; text-decoration-thickness: 1px }
+a:hover { color: #833e29 }
+.bar, nav, footer { display: flex; align-items: baseline; gap: 1.6rem }
+.bar, footer { padding: 21px 0; font-size: 15px }
+.bar { border-bottom: 1px solid #d3d7d1 }
+.bar a, footer a { text-decoration: none }
+.bar a:hover, footer a:hover { text-decoration: underline }
+.brand { font: 600 23px Georgia, serif; margin-right: auto }
+nav a { color: inherit }
+.pi { border-left: 1px solid #ccd0cb; padding-left: 1.5rem }
+.intro { padding: 54px 0 38px }
+h1, h2, h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: normal; line-height: 1.22; color: #172f34 }
+h1 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -.028em; text-wrap: balance }
+.identity { font: 20px/1.6 "Songti SC", "Noto Serif CJK SC", serif; margin: 9px 0 5px; letter-spacing: .09em }
+.location, footer { color: #586662; font-size: 15px }
+.copy p { font: 21px/1.55 Georgia, serif; max-width: 72ch; margin: 27px 0 0 }
+section { display: grid; grid-template-columns: 22% 1fr; gap: 4%; border-top: 1px solid #d3d7d1; padding: 36px 0 }
+h2 { font-size: 27px; color: #14645b }
+h3 { font-size: 24px }
+p { margin: 9px 0 0 }
+article { display: grid; grid-template-columns: minmax(0,1fr) 24%; column-gap: 24px }
+article > p:first-of-type:has(> img) { display: contents }
+article img { grid-column: 2; grid-row: 1 / 3; place-self: center; width: 100%; height: auto; max-height: 132px; object-fit: contain; mix-blend-mode: multiply }
+article + article { margin-top: 34px }
+.person { display: flex; align-items: flex-start; gap: 25px }
+.person img { width: 22%; height: auto }
+ul { margin: 0; padding: 0; list-style: none }
+li + li { margin-top: 19px }
+#selected-publications + .details li { color: #53615e; font-size: 15px }
+#selected-publications + .details li > a:first-child, #selected-publications + .details li > strong:first-child { font: 19px/1.4 Georgia, serif; color: #172f34 }
+li > a:first-child { text-decoration-color: #a7b8b3 }
+.details > p:first-child { margin-top: 0 }
+footer { justify-content: space-between; border-top: 1px solid #d3d7d1 }
+@media (max-width: 800px) {
+  .bar { flex-wrap: wrap; gap: 12px }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 14px }
+  .pi { border: 0; padding: 0 }
+  .intro { padding: 32px 0 }
+  .copy p { font-size: 19px }
+  section { display: block; padding: 27px 0 }
+  h2 { margin-bottom: 20px }
+  h3 { font-size: 22px }
+  article { display: block }
+  article img { display: block; max-width: 210px; margin: 18px auto }
+  .person { display: block }
+  .person img { float: right; width: 26%; margin: 0 0 10px 15px }
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 23fr 11fr 30fr 11fr 23fr;
+  align-items: start;
+  margin: 36px 0 0;
+  text-align: center;
+  color: #435955;
+  font: 16px/2 "Helvetica Neue", Arial, sans-serif;
+}
+.overview strong { display: block; color: #14645b; font: 21px/1.3 Georgia, serif; margin-bottom: 13px }
+.overview svg { display: block; margin: auto; width: 94%; max-width: 198px; fill: none; stroke: #294844; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.overview .relation { align-self: center; color: #536e65; font: italic 16px Georgia, serif }
+.relation::after { content: ""; display: block; width: 85%; height: 11px; margin: 9px auto 0; background: #5f8379; clip-path: polygon(0 45%,90% 45%,90% 0,100% 50%,90% 100%,90% 55%,0 55%) }
+.model::after { transform: rotate(180deg) }
+@media (max-width: 850px) {
+  .overview { grid-template-columns: 1fr 1fr; gap: 14px 8px; font-size: 15px; line-height: 1.6 }
+  .overview strong { font-size: 18px; margin-bottom: 7px }
+  .theory { grid-area: 1 / 1 / 2 / 3 }
+  .relation { grid-row: 2 }
+  .neuro,.ai { grid-row: 3 }
+  .overview .relation::after { width: 28px; margin: 11px auto 7px; transform: rotate(90deg); clip-path: polygon(0 44%,70% 44%,70% 0,100% 50%,70% 100%,70% 56%,0 56%) }
+}
+@media (max-width: 440px) {
+  .neuro strong,.ai strong { min-height: 2.6em; display: grid; place-items: center }
+}
+
+article:has(figure) { display: block }
+article figure { margin: 0 }
+article figure img { display: block; width: 100%; max-width: none; height: auto; max-height: none; margin: 0 }
+article figcaption { font-size: 14px; line-height: 1.5; color: #586662; text-align: center; margin-top: 6px }
+.circuit-figure, .cognitive-map { margin: 20px 0 0 }
+.circuit-figure .panel { display: none }
+@media (max-width: 620px) {
+  .circuit-figure .wide { display: none }
+  .circuit-figure .panel { display: block; overflow: hidden; max-width: 350px; margin: 10px auto }
+  .circuit-figure .panel img { width: 200% }
+  .circuit-figure .panel:last-of-type img { transform: translateX(-50%) }
+}
+.map-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4%; cursor: zoom-in }
+.map-title { text-align: center; color: #14645b; font: 20px/1.4 Georgia,serif }
+.map-pair svg { display: block; width: 100% }
+.map-pair .observed { stroke: #698c80; stroke-width: 2; fill: none }
+.map-nodes circle { fill: #e1eee7; stroke: #246b5c; stroke-width: 1.5 }
+.map-nodes g:nth-child(n+4) circle { fill: #fcfbf7 }
+.map-nodes text { font: 16px Georgia,serif; text-anchor: middle; fill: #173d36 }
+.map-controls { text-align: center; margin-top: 8px }
+.map-controls button { background: none; color: #14645b; border: 0; font-size: 14px; font-family: inherit; padding: 6px 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.cognitive-map.enlarged { position: fixed; inset: 0; z-index: 5; padding: 4vh 4vw; margin: 0; background: #fcfbf7; overflow: auto; display: flex; flex-direction: column }
+.enlarged .map-pair { width: min(100%,1200px); margin: auto auto 0; cursor: zoom-out }
+.enlarged .map-controls { margin-bottom: auto }
+@media(max-width: 640px) {
+  .map-pair { grid-template-columns: 1fr; gap: 14px }
+  .map-pair svg { max-width: 340px; margin: auto }
+}
+
+.people { min-width: 0 }
+.people [lang=zh] { font: 15px "Songti SC", serif; color: #53615e; white-space: nowrap; letter-spacing: .04em }
+.members { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 20px; clear: both }
+.member { color: #53615e; font-size: 14px }
+.member a { display: block; font: 19px/1.5 Georgia,serif; color: #172f34; text-decoration: none }
+.member a:hover { color: #14645b; text-decoration: underline }
+.member img { display: block; width: min(100%,150px); height: auto; margin-bottom: 9px }
+@media (max-width: 680px) {
+  .members { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px }
+  .member [lang=zh] { display: block; margin-bottom: 4px }
+}
+nav a[aria-current="page"] { color: #14645b; text-decoration: underline; text-underline-offset: 6px }
+.people h2 { text-wrap: balance }
+.people .person { display: grid; grid-template-columns: 150px 1fr; gap: 24px }
+.people .person img { width: 100%; margin: 0 }
+.people h3 { margin: 0 }
+@media (max-width: 560px) {
+  .people .person { display: block }
+  .people .person img { width: 30%; margin: 0 0 12px 16px }
+}
+
+.members .biography { grid-column: 1 / -1; min-width: 0 }
+.biography h3 a { text-decoration: none; color: inherit }
+.biography h3 a:hover { color: #14645b; text-decoration: underline }
+.biography img { aspect-ratio: 4 / 5; object-fit: cover }
+.biography img[alt="Yutao Zhang"] { object-position: 17% center }
+.biography img[alt="Jianxuan Yang"] { object-position: 66% center }
+.biography .member-site, .biography summary { font-size: 15px }
+.biography details { margin-top: 10px }
+.biography summary { cursor: pointer; color: #14645b }
+.biography details p { font: 16px/1.85 "Songti SC", serif; letter-spacing: normal }
+@media (max-width: 560px) {
+  .members .biography { display: block }
+  .biography h3 span { display: block }
+}

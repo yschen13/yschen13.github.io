@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 228" width="700" height="228" role="img" aria-labelledby="title desc">
+<title id="title">Hippocampal prediction and local learning</title>
+<desc id="desc">The trisynaptic EC to DG to CA3 to CA1 pathway carries a prediction to CA1, where it is compared with direct entorhinal input. Illustrative paths on a loss surface compare a local learning rule with backpropagation through time. These are not measured trajectories.</desc>
+<defs>
+  <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#126657"/></marker>
+  <marker id="brown" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#964d31"/></marker>
+</defs>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#203d3b" text-anchor="middle">
+  <g font-family="Georgia,serif" font-size="19">
+    <text x="163" y="24">Hippocampal circuit</text>
+    <text x="525" y="24">Learning trajectories</text>
+  </g>
+  <path d="M339 10V210" stroke="#d3d7d1"/>
+  <g fill="none" stroke="#126657" stroke-width="2" marker-end="url(#green)">
+    <path d="M49 134L92 89"/>
+    <path d="M139 74H191"/>
+    <path d="M240 91L275 132"/>
+    <path d="M210 54C180 22 264 22 232 54"/>
+    <path d="M60 151H266" stroke="#964d31" marker-end="url(#brown)"/>
+  </g>
+  <g stroke="#397568" stroke-width="1.4" fill="#e3eee7">
+    <ellipse cx="34" cy="151" rx="25" ry="20"/>
+    <ellipse cx="111" cy="74" rx="26" ry="20"/>
+    <ellipse cx="221" cy="74" rx="28" ry="20"/>
+    <ellipse cx="296" cy="151" rx="28" ry="20" fill="#f3e6d9"/>
+  </g>
+  <g font-size="16" font-weight="500">
+    <text x="34" y="157">EC</text><text x="111" y="80">DG</text>
+    <text x="221" y="80">CA3</text><text x="296" y="157">CA1</text>
+  </g>
+  <g font-size="14">
+    <text x="204" y="121" fill="#126657">Prediction</text>
+    <text x="156" y="171" fill="#964d31">Direct input</text>
+    <path d="M296 174v14" stroke="#657a71"/>
+    <text x="263" y="205">Prediction error</text>
+  </g>
+  <g transform="translate(526 122) rotate(-19)">
+    <ellipse rx="134" ry="58" fill="#e6efe9"/>
+    <ellipse rx="106" ry="46" fill="#cedfd6"/>
+    <ellipse rx="77" ry="34" fill="#afccbf"/>
+    <ellipse rx="48" ry="22" fill="#82b2a4"/>
+    <ellipse rx="22" ry="10" fill="#589486"/>
+  </g>
+  <path d="M383 51V191H674" stroke="#687f78" fill="none"/>
+  <g font-size="14" font-style="italic">
+    <text x="369" y="119" transform="rotate(-90 369 119)">Parameter 1</text>
+    <text x="527" y="211">Parameter 2</text>
+  </g>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round">
+    <path d="M412 174L431 148 470 146 489 128 518 123" stroke="#126657" marker-mid="url(#green)" marker-end="url(#green)"/>
+    <path d="M412 174L451 169 488 151 510 144 524 130" stroke="#964d31" marker-mid="url(#brown)" marker-end="url(#brown)"/>
+  </g>
+  <circle cx="412" cy="174" r="4" fill="#203d3b"/>
+  <circle cx="526" cy="122" r="3" fill="#203d3b"/>
+  <g font-size="14" font-weight="500">
+    <text x="397" y="56" text-anchor="start" fill="#126657">Local</text>
+    <text x="397" y="74" text-anchor="start" fill="#126657">learning</text>
+    <path d="M422 81L448 139" stroke="#126657" fill="none" stroke-dasharray="3 3"/>
+    <text x="593" y="172" fill="#964d31">BPTT</text>
+    <path d="M564 166L506 149" stroke="#964d31" stroke-dasharray="3 3"/>
+  </g>
+</g>
+</svg>

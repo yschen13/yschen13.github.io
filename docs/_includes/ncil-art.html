@@ -1,0 +1,46 @@
+<svg viewBox="0 0 600 480" fill="none" stroke-linecap="round" id="figure"></svg>
+<script>
+function drawFigure(){
+  const svg=document.querySelector('#figure');
+  const {sin,cos,PI}=Math;
+  svg.replaceChildren();
+  function shape(tag,attrs){
+    const el=document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    svg.append(el);
+  }
+  function curve(n,point,stroke,width,opacity){
+    const points=Array.from({length:n+1},(_,i)=>point(i/n).map(x=>x.toFixed(2)).join(','));
+    shape('polyline',{points:points.join(' '),stroke,'stroke-width':width,opacity});
+  }
+  const dot=([cx,cy],r,fill)=>shape('circle',{cx,cy,r,fill});
+  if(document.body.classList.contains('orbit')){
+    // A projected family of closed trajectories.
+    for(let i=0;i<85;i++){
+      const a=i*PI/85;
+      const path=t=>{
+        const u=t*2*PI, r=154+68*cos(3*u+a*2);
+        return [300+1.2*r*cos(2*u),240+.75*r*sin(2*u)+54*sin(3*u+2*a)];
+      };
+      curve(520,path,i%17?'#71ebd4':'#fde7ad',i%17?.85:1.6,.45);
+      if(i%7===0) dot(path(i/85),3,'#fff0ba');
+    }
+  }else if(document.body.classList.contains('atlas')){
+    const pos=(x,y)=>[295+33*x-19*y,235+16*y+8*x-91*sin(x*.52)*cos(y*.45)];
+    for(let j=-5;j<=5;j++){
+      curve(120,t=>pos(t*10-5,j),'#2458ae',1,.55);
+      curve(120,t=>pos(j,t*10-5),'#2458ae',1,.55);
+      for(let i=-5;i<=5;i++)dot(pos(i,j),3,'#163b80');
+    }
+    const route=[[-5,2],[-4,2],[-3,2],[-3,1],[-2,1],[-1,1],[0,1],[0,0],[0,-1],[1,-1],[2,-1],[2,-2],[3,-2],[4,-2]];
+    curve(route.length-1,t=>pos(...route[Math.round(t*(route.length-1))]),'#db481b',5,1);
+    for(const p of route)dot(pos(...p),6,'#db481b');
+  }else{
+    const wave=(u,v)=>[38+520*u+35*sin(6*u+v*2),260+135*v-160*Math.exp(-18*(u-.34-.34*v)**2)+76*sin(7*u+v*4)];
+    for(let j=0;j<=65;j++)curve(200,t=>wave(t,j/65),j<36?'#00786e':'#183e54',1.1,.8);
+    for(let i=0;i<=32;i++)curve(65,t=>wave(i/32,t),'#246a65',.7,.42);
+    for(const [u,v] of [[.22,.22],[.56,.43],[.84,.81]])dot(wave(u,v),6,'#c2562c');
+  }
+}
+drawFigure();
+</script>

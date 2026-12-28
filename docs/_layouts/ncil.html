@@ -1,0 +1,26 @@
+---
+layout: ncil-shell
+---
+{% assign parts = content | split: '<h2 ' %}
+<div class="hero"><div class="wrap intro">
+<div class="copy">
+  <h1>{{ page.title }}</h1>
+  <div class="identity" lang="zh">{{ page.name_zh }}</div>
+  <div class="location">{{ page.affiliation }} · {{ page.city }}</div>
+  {{ parts.first }}
+</div>
+{% if page.theme_name == "paper" %}{% include ncil-overview.html %}{% endif %}
+{% unless page.theme_name == "paper" %}
+<div class="art" aria-hidden="true">{% include ncil-art.html %}</div>
+{% endunless %}
+</div></div>
+{% for part in parts offset:1 %}
+<section class="wrap"><h2 {{ part | split: '</h2>' | first }}</h2>
+{% assign body = part | split: '</h2>' | last %}
+{% if part contains 'id="research"' %}
+{% capture map_figure %}{% include ncil-map.html %}{% endcapture %}
+{% assign topics = body | split: '<h3 ' %}{{ topics.first }}
+<div class="topics">{% for topic in topics offset:1 %}<article><h3 {{ topic | replace: '<!-- cognitive-map -->', map_figure }}</article>{% endfor %}</div>
+{% else %}<div class="details">{{ body }}</div>{% endif %}
+</section>
+{% endfor %}

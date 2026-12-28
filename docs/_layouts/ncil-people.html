@@ -1,0 +1,43 @@
+---
+layout: ncil-shell
+---
+<div class="people">
+  <div class="wrap intro"><h1>{{ page.title }}</h1></div>
+  <section class="wrap">
+    <h2>Principal Investigator</h2>
+    <div class="person">
+      <img src="{{ '/assets/img/ncil/yusi-chen.jpg' | relative_url }}" alt="Yusi Chen">
+      <div>{{ content }}</div>
+    </div>
+  </section>
+  {% assign groups = page.members | group_by: 'role' %}
+  {% for group in groups %}
+  <section class="wrap">
+    <h2>{{ group.name }}{% if group.size > 1 %}s{% endif %}</h2>
+    <div class="members">
+      {% for member in group.items %}
+      {% if member.bio %}
+      <div class="person biography">
+        <img src="{{ member.photo | prepend: '/assets/img/ncil/' | relative_url }}" loading="lazy" alt="{{ member.name }}">
+        <div>
+          <h3><a href="{{ member.profile }}">{{ member.name }} <span lang="zh">{{ member.zh }}</span></a></h3>
+          {% if member.website %}<a class="member-site" href="{{ member.website }}">Personal website</a>{% endif %}
+          <p>{{ member.bio | escape }}</p>
+          {% if member.bio_zh %}
+          <details lang="zh"><summary>中文简介</summary><p>{{ member.bio_zh | escape }}</p></details>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <div class="member">
+        <a href="{{ member.profile }}">
+          <img src="{{ member.photo | prepend: '/assets/img/ncil/' | relative_url }}" width="150" height="188" loading="lazy" alt="">
+          {{ member.name }} <span lang="zh">{{ member.zh }}</span>
+        </a>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
